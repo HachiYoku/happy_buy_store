@@ -1,0 +1,72 @@
+.container {
+  position: relative; /* make this the reference point for absolute children */
+  padding-top: 3rem;  /* optional: space so the button doesn’t overlap heading */
+}
+
+.container .view-cart {
+  position: fixed;
+  top: 20px;   /* distance from top */
+  right: 25px; /* distance from right */
+  background-color: #0d6efd;
+  z-index: 999;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px; /* spacing between icon and text */
+}
+
+.container .view-cart :hover {
+  background-color: #0b5ed7;
+}
+
+
+.view-cart {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: #0d6efd;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  z-index: 1100;
+}
+
+/* Overlay */
+.cart-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s;
+  z-index: 1000;
+}
+.cart-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Slide-in panel */
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 400px;
+  height: 100%;
+  background: white;
+  padding: 20px;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.2);
+  transition: right 0.3s;
+  z-index: 1001;
+}
+.cart-panel.active {
+  right: 0;
+}

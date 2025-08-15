@@ -1,0 +1,51 @@
+/* Container */
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Side-by-side layout */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 150px; /* text | image width */
+  align-items: center;
+  gap: 16px; /* space between text and image */
+  padding: 16px;
+}
+
+/* Left side */
+.card-left {
+  min-width: 0;            /* allows text to wrap properly */
+}
+.card-left .card-text {
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+/* Right side (image) */
+.card-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.card-right img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;       /* neat crop */
+  border-radius: 10px;
+  display: block;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: 1fr; /* stack */
+    gap: 12px;
+    text-align: center;
+  }
+  .card-right {
+    justify-content: center;
+  }
+}
